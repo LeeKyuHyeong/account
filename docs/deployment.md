@@ -134,7 +134,7 @@ CI 실패는 main branch protection 으로 머지 차단 (GitHub 설정에서 �
 ```bash
 cd /root/account
 git pull --ff-only
-docker compose -f docker-compose.prod.yml --env-file .env.prod build account-api
+docker compose -f docker-compose.prod.yml --env-file .env.prod build --pull account-api   # --pull: 베이스 JDK 이미지를 매번 새로 받음
 docker compose -f docker-compose.prod.yml --env-file .env.prod up -d account-api
 docker image prune -f
 ```

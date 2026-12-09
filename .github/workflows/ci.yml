@@ -92,6 +92,8 @@ jobs:
             # 드리프트로 git pull --ff-only 이 막히던 문제 방지). .env.prod 등 추적 안 되는
             # 파일은 reset 대상이 아니라 보존된다. ⇒ 모든 운영 설정 변경은 git 으로만.
             git reset --hard origin/main
-            docker compose -f docker-compose.prod.yml --env-file .env.prod build account-api
+            # --pull: 서버에 캐시된 예전 베이스(eclipse-temurin:21-*-alpine)를 다시 쓰지 않고
+            # 매 배포마다 최신 베이스를 받는다 — JDK 보안 패치(예: Java4Shell 21.0.13.1)가 재배포만으로 반영되게.
+            docker compose -f docker-compose.prod.yml --env-file .env.prod build --pull account-api
             docker compose -f docker-compose.prod.yml --env-file .env.prod up -d account-api
             docker image prune -f
